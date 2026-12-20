@@ -83,19 +83,15 @@ peakymodmanager://import?data=<base64-encoded JSON>
 The JSON payload keeps the format expected by PeakyModManager:
 
 ```ts
-{
+interface ImportPayload {
   modName: string;
   modSource: string;
   characterName: string | null;
   coverImageLink: string | null;
-  downloadLinks: {
-    filename: string;
-    href: string;
-  }
-  [];
+  downloadLinks: Array<{ filename: string; href: string }>;
 }
 ```
 
 ## Release Packaging
 
-The `Package PMM Mod Importer` GitHub Actions workflow can be started manually. It builds the extension, reads the version from `dist/manifest.json`, zips the contents of `dist/`, and creates a GitHub release tagged with that version.
+The `Package PMM Mod Importer` GitHub Actions workflow is started manually from the Actions tab. Enter the release version (for example `0.0.0.7`; a leading `v` is optional). The workflow validates the version and checks that the tag does not already exist, writes the version to `public/manifest.json`, builds and zips the extension, and creates a GitHub release tagged `v<version>`.

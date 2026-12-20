@@ -2,6 +2,11 @@ name: Package PMM Mod Importer
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version without leading v (for example 0.0.0.7)"
+        required: true
+        type: string
 
 jobs:
   bundle:
@@ -13,6 +18,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate Version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          VERSION="${INPUT_VERSION#v}"
+          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){0,3}$ ]]; then
+            echo "::error::Invalid version '$INPUT_VERSION'. Use 1-4 dot-separated numbers, for example 0.0.0.7."
+            exit 1
+          fi
+
+          IFS='.' read -ra PARTS <<< "$VERSION"
+          for PART in "${PARTS[@]}"; do
+            if (( 10#$PART > 65535 )); then
+              echo "::error::Each version part must be between 0 and 65535."
+              exit 1
+            fi
+          done
+
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "::error::Tag v$VERSION already exists."
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -22,14 +53,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Set Extension Version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const manifestPath = "public/manifest.json";
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          manifest.version = process.env.VERSION;
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+          NODE
+
       - name: Build extension
         run: npm run build
 
-      - name: Read Version From Manifest
-        id: manifest_version
+      - name: Verify Built Version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          VERSION=$(python3 -c "import json; print(json.load(open('dist/manifest.json', encoding='utf-8'))['version'])")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          BUILT_VERSION=$(node -p "require('./dist/manifest.json').version")
+          if [ "$BUILT_VERSION" != "$VERSION" ]; then
+            echo "::error::Built manifest version '$BUILT_VERSION' does not match '$VERSION'."
+            exit 1
+          fi
 
       - name: Create Zip Archive
         run: |
@@ -39,8 +86,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.manifest_version.outputs.version }}
-          name: Release v${{ steps.manifest_version.outputs.version }}
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Release v${{ steps.version.outputs.version }}
           files: PMM_Mod_Importer.zip
           draft: false
           prerelease: false
