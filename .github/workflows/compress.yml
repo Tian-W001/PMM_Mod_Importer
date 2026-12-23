@@ -79,16 +79,18 @@ jobs:
           fi
 
       - name: Create Zip Archive
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           cd dist
-          zip -r ../PMM_Mod_Importer.zip .
+          zip -r "../PMM_Mod_Importer_v${VERSION}.zip" .
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: Release v${{ steps.version.outputs.version }}
-          files: PMM_Mod_Importer.zip
+          files: PMM_Mod_Importer_v${{ steps.version.outputs.version }}.zip
           draft: false
           prerelease: false
         env:
