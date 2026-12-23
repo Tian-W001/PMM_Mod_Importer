@@ -110,4 +110,4 @@ interface ImportPayload {
 
 ## Release Packaging
 
-The `Package PMM Mod Importer` GitHub Actions workflow is started manually from the Actions tab. Enter the release version (for example `0.0.0.10`; a leading `v` is optional). The workflow validates the version and checks that the tag does not already exist, writes the version to `public/manifest.json`, builds and packages the extension as `PMM_Mod_Importer_v<version>.zip`, and creates a GitHub release tagged `v<version>`.
+The `Package PMM Mod Importer` GitHub Actions workflow is started manually from the Actions tab. Enter the release version (for example `0.0.1.0`; a leading `v` is optional). Version parts are single digits, so the release after `0.0.0.9` is `0.0.1.0`. The workflow validates the version and checks that the tag does not already exist, writes the version to `public/manifest.json`, builds and packages the extension as `PMM_Mod_Importer_v<version>.zip`, and creates a GitHub release tagged `v<version>`.

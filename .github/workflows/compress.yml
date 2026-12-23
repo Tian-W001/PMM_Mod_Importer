@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without leading v (for example 0.0.0.7)"
+        description: "Release version without leading v (for example 0.0.1.0)"
         required: true
         type: string
 
@@ -25,7 +25,7 @@ jobs:
         run: |
           VERSION="${INPUT_VERSION#v}"
           if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){0,3}$ ]]; then
-            echo "::error::Invalid version '$INPUT_VERSION'. Use 1-4 dot-separated numbers, for example 0.0.0.7."
+            echo "::error::Invalid version '$INPUT_VERSION'. Use 1-4 dot-separated numbers, for example 0.0.1.0."
             exit 1
           fi
 
