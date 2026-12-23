@@ -2,12 +2,25 @@
 
 The Chrome extension for [PeakyModManager_v3](https://github.com/Tian-W001/PeakyModManager_v3). It reads a GameBanana mod page, lets you choose the files to import, and opens PeakyModManager through the `peakymodmanager://import` protocol.
 
+## Install
+
+Install directly from the Chrome Web Store:
+
+**[PMM Mod Importer on Chrome Web Store](https://chromewebstore.google.com/detail/peakymodmanager-mod-impor/caojlmjgfoaimbaaoiiopakmngclgich)**
+
+Normal users do **not** need to build the project or use "Load unpacked". Building locally is only for development and testing.
+
 ## Requirements
+
+For normal use:
+
+- Google Chrome
+- [PeakyModManager_v3](https://github.com/Tian-W001/PeakyModManager_v3)
+
+For local development:
 
 - Node.js 22.12+ (Node 24 recommended)
 - npm
-- Google Chrome
-- [PeakyModManager_v3](https://github.com/Tian-W001/PeakyModManager_v3)
 
 ## Build
 
@@ -18,12 +31,15 @@ npm run build
 
 The unpacked extension is generated in `dist/`.
 
-## Install in Chrome
+## Local Development Install (Optional)
 
-1. Open `chrome://extensions`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `dist` folder.
-4. Open a GameBanana mod page, then click the **PeakyModManager Mod Importer** toolbar icon.
+Only needed if you want to test local changes instead of installing from the Chrome Web Store:
+
+1. Run `npm install` and `npm run build`.
+2. Open `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the `dist` folder.
+5. Open a GameBanana mod page, then click the **PeakyModManager Mod Importer** toolbar icon.
 
 ## Usage
 
