@@ -98,6 +98,15 @@ describe("getCharacterName", () => {
 
     buildPage({ subCategory: "Severian Lowell" });
     expect(getCharacterName(document)).toBe("Severian");
+
+    buildPage({ subCategory: "Sunbringer" });
+    expect(getCharacterName(document)).toBe("Eldreda");
+
+    buildPage({ subCategory: "Robin" });
+    expect(getCharacterName(document)).toBe("Robin");
+
+    buildPage({ subCategory: "Kafka" });
+    expect(getCharacterName(document)).toBe("Kafka");
   });
 });
 
