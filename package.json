@@ -1,6 +1,6 @@
 {
   "name": "pmm-mod-importer",
-  "version": "0.0.0.8",
+  "version": "0.0.0.9",
   "private": true,
   "description": "A Chrome extension for importing GameBanana mods into PeakyModManager.",
   "license": "MIT",
